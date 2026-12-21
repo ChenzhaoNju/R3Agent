@@ -93,3 +93,17 @@ main>.motivation-section{padding-top:clamp(20px,2.8vw,36px);border-top:1px solid
   .recreation-grid{grid-template-columns:1fr}
   .results-reading{grid-template-columns:1fr}
 }
+
+/* Paper resources and Film Studio demo */
+.paper-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+.paper-links a{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 clamp(12px,2vw,21px);min-height:44px;border:1px solid var(--line);border-radius:24px;background:var(--panel2);font-size:14px;font-weight:600}
+.paper-links svg{width:18px;height:18px}
+.paper-links a:first-child{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.paper-links a:hover{border-color:var(--accent);filter:brightness(1.13)}
+.paper-links a:focus-visible,#demo video:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+main>#demo{border-top:1px solid var(--line);padding:clamp(20px,2.8vw,36px) 0 clamp(36px,5vw,68px)}
+#demo .section-heading{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+#demo .section-heading span{color:var(--accent);font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+#demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:var(--radius);box-shadow:0 0 0 1px var(--line)}
+@media(max-width:460px){.topbar nav{gap:8px 12px;font-size:11px}.paper-links a{font-size:13px}}
+
