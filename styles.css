@@ -143,3 +143,9 @@ main>#demo{border-top:1px solid var(--line);padding:clamp(20px,2.8vw,36px) 0 cla
   .story-en{margin-left:0;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* The page header scrolls away. Keep the player controls visible on short screens. */
+main>#demo{scroll-margin-top:-95px}
+#demo video{max-height:max(210px,calc(100svh - 128px))}
+@media(min-width:861px){
+  #demo .section-heading,#demo video,#demo .film-caption{max-width:max(780px,calc((100svh - 128px) * 16 / 9));margin-inline:auto}
+}
