@@ -252,3 +252,56 @@ async function init(){
   }
 }
 init();
+
+// A shared player keeps the five full films idle until a viewer chooses one.
+function setupShowcase(){
+  const player=$('harness-video'), home=$('to-trailer'), heading=$('now-playing');
+  const note=$('film-note'), file=$('film-file'), choices=[...document.querySelectorAll('.story-choice')];
+  const trailer={src:player.src,poster:player.poster,label:player.getAttribute('aria-label'),title:heading.textContent,note:[...note.childNodes]};
+  let active=null;
+  function selectFilm(choice,play){
+    if(choice!==active){
+      player.pause();
+      active?.removeAttribute('aria-current');
+      active=choice;
+      home.hidden=!choice;
+      if(choice){
+        choice.setAttribute('aria-current','true');
+        const title=choice.querySelector('strong').textContent+' · '+choice.querySelector('.story-en').textContent;
+        heading.textContent=title+' · '+choice.querySelector('time').textContent;
+        note.textContent=choice.dataset.note;
+        player.setAttribute('aria-label',title);
+        player.poster=choice.querySelector('img').src;
+        player.src=choice.dataset.src;
+      }else{
+        heading.textContent=trailer.title;
+        note.replaceChildren(...trailer.note);
+        player.setAttribute('aria-label',trailer.label);
+        player.poster=trailer.poster;
+        player.src=trailer.src;
+      }
+      file.href=player.src;
+      player.load();
+    }
+    if(play){
+      player.focus({preventScroll:true});
+      player.play().catch(()=>{}); // Native controls remain available if playback is blocked.
+    }
+    $('demo').scrollIntoView({block:'start'});
+  }
+  function followHash(){
+    const choice=choices.find(a=>a.hash===location.hash);
+    if(choice||location.hash==='#demo')selectFilm(choice||null,false);
+  }
+  for(const link of [...choices,home]){
+    link.addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.button!==0)return;
+      event.preventDefault();
+      if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+      selectFilm(link===home?null:link,true);
+    });
+  }
+  window.addEventListener('hashchange',followHash);
+  followHash();
+}
+setupShowcase();
